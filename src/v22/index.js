@@ -1,6 +1,6 @@
 import definitions from "declarative-definitions";
 import spec from "declarative-spec";
-import runInstructions from "json-renderers-run-instructions-steps";
+import runInstructionsSteps from "json-renderers-run-instructions-steps";
 
 import resolveOptionSteps from "./runOptions/index.js";
 import registerGlobal from "./registerGlobal/index.js";
@@ -33,7 +33,7 @@ const startFunc = ({
 
     if (showLog) console.log("[v22] instructions : ", instructions);
 
-    return runInstructions({
+    return runInstructionsSteps({
         instructions,
         base,
         data,
