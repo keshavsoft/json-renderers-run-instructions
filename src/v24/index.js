@@ -18,6 +18,8 @@ const startFunc = ({
         throw new Error(`Definition not found: ${instructionMainKey}.${instructionSubKey}`);
     };
 
+    if (showLog) console.log("[v24] json-renderers-run-instructions : ", instructionMainKey, instructionSubKey);
+
     const baseTemplate = specsOfBase[definition.baseFromSpec];
 
     if (baseTemplate === undefined) {

@@ -125,7 +125,7 @@ var e = {
 				},
 				{
 					type: "single",
-					key: "set-search"
+					key: "options-search"
 				},
 				{
 					type: "single",
@@ -156,6 +156,36 @@ var e = {
 					key: "options-show-edit-button"
 				}
 			]
+		},
+		simpleWithSearch: {
+			baseFromSpec: "tableSimple",
+			instructions: [
+				"buildColgroup",
+				"buildHeader",
+				"buildBody"
+			],
+			"instructions-type": [
+				{
+					type: "single",
+					key: "buildColgroup"
+				},
+				{
+					type: "single",
+					key: "buildHeader"
+				},
+				{
+					type: "single",
+					key: "buildBody"
+				},
+				{
+					type: "single",
+					key: "options-search"
+				},
+				{
+					type: "single",
+					key: "options-search-showLabel"
+				}
+			]
 		}
 	},
 	select: {
@@ -172,7 +202,7 @@ var e = {
 			instructions: ["buildSelectOptionsOnly"],
 			"instructions-type": [{
 				type: "single",
-				key: "buildSelectOptionsOnly"
+				key: "buildOptionsArray"
 			}]
 		}
 	},
@@ -310,7 +340,7 @@ var e = {
 	}
 }, t = {
 	name: "declarative-definitions",
-	version: "1.8.0"
+	version: "1.9.1"
 }, n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: t,
@@ -7550,6 +7580,7 @@ var Gn = (e) => typeof e == "object" && !!e && !Array.isArray(e), Kn = Array.fro
 }, Qn = ({ instructionMainKey: e, instructionSubKey: t, data: n, options: i, showLog: a = !1 } = {}) => {
 	let o = r[e]?.[t];
 	if (!o) throw Error(`Definition not found: ${e}.${t}`);
+	a && console.log("[v24] json-renderers-run-instructions : ", e, t);
 	let c = s[o.baseFromSpec];
 	if (c === void 0) throw Error(`Base spec not found: ${o.baseFromSpec}`);
 	let l = structuredClone(c), u = o["instructions-type"] ?? [], d = i ? Yn({ options: i }) : [], f = [...u, ...d];

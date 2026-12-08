@@ -11,13 +11,12 @@ const start = () => {
 
         const localBase = structuredClone(spec?.headerBase);
 
-        const result = window.ks.jsonRenderers.runInstructions.steps.runInstructions({
-            instructions: [
-                { type: "single", key: "buildOptionsArray" }
-            ],
+        const result = window.ks.jsonRenderers.runInstructions.render.renderFunc({
+            instructionMainKey: "select",
+            instructionSubKey: "optionsOnly",
             base: [],
             data: { data },
-            showLog: false
+            showLog: true
         });
         console.log("result : ", result);
 
