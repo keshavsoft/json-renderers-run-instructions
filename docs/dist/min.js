@@ -4426,7 +4426,7 @@ var c = {
 	});
 }, g = m;
 h(m);
-// node_modules/json-renderers-run-instructions-steps/src/v17/single/guard/templateKey.js
+// node_modules/json-renderers-run-instructions-steps/src/v18/single/guard/templateKey.js
 var te = (e) => typeof e == "string" && e.trim().length > 0, _ = (e, t, n) => {
 	let r = (t) => l(e, t, n), i = (e, t) => {
 		te(e) || r(`${t} must be a non-empty string`), g[e] === void 0 && r(`template was not found for ${t} "${e}"`);
@@ -7136,7 +7136,7 @@ var mn = ({ outer: e = [], outerSpec: t, getInner: n, innerSpec: r } = {}) => e.
 	e.func === "applyTemplate" ? r[0]?.push(n) : r[0]?.push(...n);
 }, Cn = {
 	name: "json-renderers-run-instructions-steps-single",
-	version: "1.2.1"
+	version: "1.4.1"
 }, wn = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.jsonRenderers ??= {}, globalThis.ks.jsonRenderers.runInstructions ??= {}, globalThis.ks.jsonRenderers.runInstructions.steps ??= {}, globalThis.ks.jsonRenderers.runInstructions.steps.single = {
 		meta: Cn,
@@ -7151,7 +7151,7 @@ var mn = ({ outer: e = [], outerSpec: t, getInner: n, innerSpec: r } = {}) => e.
 	return n && console.log("result : ", i), Sn(e, t, i), n && console.log("state : ", t), t;
 };
 wn(Tn);
-// node_modules/json-renderers-run-instructions-steps/src/v17/single/index.js
+// node_modules/json-renderers-run-instructions-steps/src/v18/single/index.js
 var En = (e, t, n = !1) => {
 	let r = c[e];
 	if (!r) throw Error(`Single instruction not found: ${e}`);
@@ -7490,7 +7490,7 @@ var En = (e, t, n = !1) => {
 	return a(i, t, n);
 }, Hn = {
 	name: "json-renderers-run-instructions-steps",
-	version: "1.17.1"
+	version: "1.18.1"
 }, Un = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.jsonRenderers ??= {}, globalThis.ks.jsonRenderers.runInstructions ??= {}, globalThis.ks.jsonRenderers.runInstructions.steps = {
 		meta: Hn,
@@ -7503,7 +7503,7 @@ var En = (e, t, n = !1) => {
 	}, r);
 }), t);
 Un(Wn);
-// src/v23/runOptions/index.js
+// src/v24/runOptions/index.js
 var Gn = (e) => typeof e == "object" && !!e && !Array.isArray(e), Kn = Array.from(/* @__PURE__ */ new Set([...Object.keys(c), ...Object.keys(On)])), qn = (e) => c[e] === void 0 ? On[e] === void 0 ? null : {
 	type: "multi",
 	key: e
@@ -7541,7 +7541,7 @@ var Gn = (e) => typeof e == "object" && !!e && !Array.isArray(e), Kn = Array.fro
 	}), t;
 }, Xn = {
 	name: "json-renderers-run-instructions",
-	version: "1.23.1"
+	version: "1.24.1"
 }, Zn = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.jsonRenderers ??= {}, globalThis.ks.jsonRenderers.runInstructions ??= {}, globalThis.ks.jsonRenderers.runInstructions.render = {
 		meta: Xn,
