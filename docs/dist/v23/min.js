@@ -158,28 +158,30 @@ var e = {
 			]
 		}
 	},
-	select: { simple: {
-		baseFromSpec: "selectBase",
-		instructions: ["buildSelectWithOptions"],
-		"instructions-type": [{
-			type: "single",
-			key: "buildSelectWithOptions"
-		}]
-	} },
+	select: {
+		simple: {
+			baseFromSpec: "selectBase",
+			instructions: ["buildSelectWithOptions"],
+			"instructions-type": [{
+				type: "single",
+				key: "buildSelectWithOptions"
+			}]
+		},
+		optionsOnly: {
+			baseFromSpec: "selectOptionsOnlyBase",
+			instructions: ["buildSelectOptionsOnly"],
+			"instructions-type": [{
+				type: "single",
+				key: "buildSelectOptionsOnly"
+			}]
+		}
+	},
 	dataList: { simple: {
 		baseFromSpec: "dataListSimple",
 		instructions: ["buildDataListWithOptions"],
 		"instructions-type": [{
 			type: "single",
 			key: "buildDataListWithOptions"
-		}]
-	} },
-	selectOptionsOnly: { simple: {
-		baseFromSpec: "selectOptionsOnlyBase",
-		instructions: ["buildOptionsArray"],
-		"instructions-type": [{
-			type: "single",
-			key: "buildOptionsArray"
 		}]
 	} },
 	searchInput: { simple: {
@@ -308,7 +310,7 @@ var e = {
 	}
 }, t = {
 	name: "declarative-definitions",
-	version: "1.7.1"
+	version: "1.8.0"
 }, n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: t,
@@ -7015,14 +7017,18 @@ var ke = /* @__PURE__ */ new Set([
 	let n = structuredClone(e);
 	if (Array.isArray(n)) return n.map((e) => V(t, e));
 }, rn = (e, t, n) => {
-	if (e === "${agg:count}" && "rowData" in t) {
-		if (Array.isArray(t?.rowData)) return t?.rowData.length;
-	} else if (e === "${rowValue}" && "rowData" in t) return t?.rowData;
-	else return e.replace(/\$\{(\w+)\}/g, (e, n) => t[n] === void 0 ? e : t[n]);
-}, an = (e, t) => rn(e, t), on = (e, t, n) => {
-	if (n && console.log("inElement : ", e), n && console.log("inTemplate : ", t), t == null) throw TypeError("inTemplate is required");
+	n && console.log("inStringTemplate, inElement : ", e, t);
+	let r = typeof t == "object" && !!t && "rowData" in t;
+	if (e === "${agg:count}" && r) return Array.isArray(t.rowData) ? t.rowData.length : void 0;
+	if (e === "${rowValue}") {
+		if (r) return t.rowData;
+		if (typeof t == "string") return t;
+	}
+	return e.replace(/\$\{(\w+)\}/g, (e, n) => t[n] === void 0 ? e : t[n]);
+}, an = (e, t, n) => rn(e, t, n), on = (e, t, n) => {
+	if (n && console.log("inElement : ", e), n && console.log("inTemplate : ", t, typeof e), t == null) throw TypeError("inTemplate is required");
 	if (typeof t != "object" && typeof t != "string") throw TypeError("inTemplate must be an object or string");
-	if (!e || typeof e != "object" || Array.isArray(e)) throw TypeError("inElement must be an object");
+	if (e === null || typeof e != "object" && typeof e != "string" || Array.isArray(e)) throw TypeError("inElement must be an object or string");
 	return !0;
 }, sn = {
 	name: "json-transformer-funcs-primitive",
@@ -7034,17 +7040,16 @@ var ke = /* @__PURE__ */ new Set([
 	});
 }, V = (e, t, n) => {
 	let r = e, i = t;
-	on(r, i, n);
+	n && console.log("localElement, localTemplate : ", r, i), on(r, i, n);
 	let a = structuredClone(i);
-	return typeof a == "string" ? rn(a, r) : (typeof a != "object" || !a || ("textContent" in a && (a.textContent = an(a?.textContent, r)), "attributes" in a && (a.attributes = tn(a?.attributes, r)), "children" in a && (a.children = nn(a?.children, r))), a);
+	return typeof a == "string" ? rn(a, r) : (typeof a != "object" || !a || ("textContent" in a && (a.textContent = an(a?.textContent, r, n)), "attributes" in a && (a.attributes = tn(a?.attributes, r)), "children" in a && (a.children = nn(a?.children, r))), a);
 };
 cn(V);
-// node_modules/json-transformer-funcs-one-dimension/src/v10/guard/index.js
-var ln = (e, t) => {
-	if (!Array.isArray(e)) throw TypeError("inSource must be an Array");
+// node_modules/json-transformer-funcs-one-dimension/src/v11/guard/index.js
+var ln = (e, t, n) => {
+	if (n && (console.log("inSource : ", e), console.log("inTemplate : ", t)), !Array.isArray(e)) throw TypeError("inSource must be an Array");
 	if (e.length === 0) throw Error("inSource cannot be empty");
-	for (let t = 0; t < e.length; t++) if (!e[t] || typeof e[t] != "object") throw TypeError(`inSource[${t}] must be an object`);
-	if (!t || typeof t != "object" && typeof t != "string") throw TypeError("inTemplate must be an object or string");
+	if (!t || typeof t != "object" && typeof t != "string" && Array.isArray(inElement)) throw TypeError("inTemplate must be an object or string");
 	return !0;
 }, un = {
 	name: "json-transformer-funcs-one-dimension",
@@ -7055,9 +7060,9 @@ var ln = (e, t) => {
 		individualTemplate: e,
 		template: t
 	}, globalThis.ks.transformer.funcs.oneDimension;
-}, fn = (e, t) => {
-	let n = e, r = t;
-	return ln(n, r), n.map((e) => V(e, r));
+}, fn = (e, t, n) => {
+	let r = e, i = t;
+	return ln(r, i, n), r.map((e) => V(e, i, n));
 }, pn = (e, t) => {
 	let n = e;
 	return ln(n, t), n.map((e) => V(e, e[t]));

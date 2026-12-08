@@ -1,6 +1,6 @@
 {
   "name": "json-renderers-run-instructions",
-  "version": "1.23.1",
+  "version": "1.24.1",
   "description": "Reusable instruction execution and JSON-to-DOM mounting runtime for JSON renderers",
   "type": "module",
   "main": "src/index.js",
@@ -15,11 +15,11 @@
     "build": "npx @keshavsoft/build-cli"
   },
   "dependencies": {
-    "declarative-definitions": "^1.7.1",
+    "declarative-definitions": "^1.8.1",
     "declarative-instructions-multi": "^1.4.2",
     "declarative-instructions-single": "^1.6.1",
     "declarative-spec-base": "^1.2.2",
-    "json-renderers-run-instructions-steps": "^1.17.1"
+    "json-renderers-run-instructions-steps": "^1.18.1"
   },
   "dependencies1": {
     "declarative-definitions": "file:../declarative-definitions",
