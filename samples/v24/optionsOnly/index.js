@@ -1,16 +1,11 @@
 import data from "./items.json" with { type: "json" };
 
-import spec from "https://keshavsoft.github.io/declarative-spec/json/v8/spec.json" with { type: "json" };
-import instructions from "https://keshavsoft.github.io/declarative-instructions-single/json/v6/instructions.json" with { type: "json" };
+import spec from "https://keshavsoft.github.io/declarative-spec-base/json/v4/spec.json" with { type: "json" };
 
 const targetHtmlId = "selectId";
 
 const start = () => {
     try {
-        console.log("spec : ", spec);
-
-        const localBase = structuredClone(spec?.headerBase);
-
         const result = window.ks.jsonRenderers.runInstructions.render.renderFunc({
             instructionMainKey: "select",
             instructionSubKey: "optionsOnly",
