@@ -2074,7 +2074,7 @@ var i = {
 	});
 }, s = i;
 o(i);
-// node_modules/declarative-instructions-single/src/v6/index.js
+// node_modules/declarative-instructions-single/src/v7/index.js
 var c = {
 	"options-search": {
 		narration: "Insert the search toolbar frame before the table when a search feature is enabled.",
@@ -2300,6 +2300,14 @@ var c = {
 		destinationPath: { jsonPath: "$.base..*[?@.attributes['data-role'] == 'header-nav-list'].children" },
 		sourcePath: "$.data.items",
 		templateKey: "buildHeaderNavItemTemplate",
+		func: "fromCollection"
+	},
+	buildHeaderNavItemsResponsive: {
+		type: "single",
+		narration: "Build header navigation list items",
+		destinationPath: { jsonPath: "$.base..*[?@.attributes['data-role'] == 'header-nav-list'].children" },
+		sourcePath: "$.data.items",
+		templateKey: "buildHeaderNavItemTemplateResponsive",
 		func: "fromCollection"
 	}
 }, l = (e, t, n = {}) => {
@@ -4508,6 +4516,7 @@ var c = {
 		children: [{
 			tagName: "a",
 			attributes: {
+				id: "${id}",
 				href: "${href}",
 				class: "nav-link text-white text-center"
 			},
@@ -4526,6 +4535,7 @@ var c = {
 		children: [{
 			tagName: "a",
 			attributes: {
+				id: "${id}",
 				href: "${href}",
 				class: "nav-link text-white d-flex flex-row-reverse justify-content-between align-items-center flex-lg-column text-lg-center"
 			},
@@ -4540,7 +4550,7 @@ var c = {
 	}
 }, ee = {
 	name: "declarative-spec",
-	version: "1.9.1"
+	version: "1.10.1"
 }, h = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.spec = {
 		meta: ee,
@@ -4548,7 +4558,7 @@ var c = {
 	});
 }, g = m;
 h(m);
-// node_modules/json-renderers-run-instructions-steps/src/v18/single/guard/templateKey.js
+// node_modules/json-renderers-run-instructions-steps/src/v20/single/guard/templateKey.js
 var te = (e) => typeof e == "string" && e.trim().length > 0, _ = (e, t, n) => {
 	let r = (t) => l(e, t, n), i = (e, t) => {
 		te(e) || r(`${t} must be a non-empty string`), g[e] === void 0 && r(`template was not found for ${t} "${e}"`);
@@ -7273,20 +7283,56 @@ var mn = ({ outer: e = [], outerSpec: t, getInner: n, innerSpec: r } = {}) => e.
 	return n && console.log("result : ", i), Sn(e, t, i), n && console.log("state : ", t), t;
 };
 wn(Tn);
-// node_modules/json-renderers-run-instructions-steps/src/v18/single/index.js
+// node_modules/json-renderers-run-instructions-steps/src/v20/single/index.js
 var En = (e, t, n = !1) => {
 	let r = c[e];
 	if (!r) throw Error(`Single instruction not found: ${e}`);
 	return Tn(y(e, r), t, n);
-}, Dn = (e, t) => {
+}, Dn = (e, t, n = {}) => {
+	throw n.type === "multi" ? Error(`Invalid multi instruction "${e}" at step ${n.stepIndex + 1}: ${t}`) : Error(`Invalid single instruction "${e}": ${t}`);
+}, On = /* @__PURE__ */ new Set([
+	null,
+	"applyTemplate",
+	"fromCollection",
+	"rowOnColumn",
+	"columnOnRow"
+]), kn = (e, t, n) => {
+	let r = (t) => Dn(e, t, n);
+	(!t || typeof t != "object" || Array.isArray(t)) && r("expected an instruction object"), On.has(t.func) || r(`unsupported or missing func "${t.func}"`);
+}, An = /* @__PURE__ */ new Set([
+	"unshift",
+	"push",
+	"unshiftSerialToRows",
+	"pushToRows"
+]), jn = (e, t, n) => {
+	let r = (t) => Dn(e, t, n), i = t.destinationPath;
+	(!i || typeof i != "object" || Array.isArray(i)) && r("destinationPath must be an object"), (typeof i.jsonPath != "string" || i.jsonPath.trim().length === 0) && r("destinationPath.jsonPath must be a non-empty string"), t.func === null && !An.has(i.action) && r(`unsupported or missing destinationPath.action "${i.action}"`);
+}, Mn = (e) => typeof e == "string" && e.trim().length > 0, Nn = (e, t, n) => {
+	let r = (t) => Dn(e, t, n), i = (e, t) => {
+		Mn(e) || r(`${t} must be a non-empty string`), g[e] === void 0 && r(`template was not found for ${t} "${e}"`);
+	};
+	if (t.func === "rowOnColumn" || t.func === "columnOnRow") {
+		let e = t.templateKey;
+		(!e || typeof e != "object" || Array.isArray(e)) && r("templateKey must contain rowKey and columnKey"), i(e.rowKey, "templateKey.rowKey"), i(e.columnKey, "templateKey.columnKey");
+	} else i(t.templateKey, "templateKey");
+}, Pn = (e) => typeof e == "string" && e.trim().length > 0, Fn = (e, t, n) => {
+	let r = (t) => Dn(e, t, n);
+	if (t.func === null) return;
+	if (t.func === "applyTemplate" || t.func === "fromCollection") {
+		Pn(t.sourcePath) || r("sourcePath must be a non-empty string");
+		return;
+	}
+	let i = t.sourcePath;
+	(!i || typeof i != "object" || Array.isArray(i)) && r("sourcePath must contain rows and columns paths"), Pn(i.rows) && Pn(i.columns) || r("sourcePath.rows and sourcePath.columns must be non-empty strings");
+}, In = (e, t, n = { type: "single" }) => (kn(e, t, n), jn(e, t, n), Nn(e, t, n), Fn(e, t, n), t), Ln = (e, t) => {
 	if (!Array.isArray(t)) throw Error(`Multi instruction not found: ${e}`);
 	return t.forEach((t, n) => {
-		y(e, t, {
+		In(e, t, {
 			type: "multi",
 			stepIndex: n
 		});
 	}), t;
-}, On = {
+}, Rn = {
 	"options-serial": [
 		{
 			narration: "Prepend the serial column width to the table colgroup.",
@@ -7533,7 +7579,7 @@ var En = (e, t, n = !1) => {
 			skipIf: "$..*[?@.attributes.id == 'tableSearch']"
 		}
 	]
-}, kn = (e) => On[e], An = {
+}, zn = (e) => Rn[e], Bn = {
 	unshift: (e, t) => e?.unshift(structuredClone(t)),
 	push: (e, t) => e?.push(structuredClone(t)),
 	unshiftSerialToRows: (e, t) => {
@@ -7547,12 +7593,12 @@ var En = (e, t, n = !1) => {
 			e?.children?.push(structuredClone(t));
 		});
 	}
-}, jn = (e, t, n = !1) => {
+}, Vn = (e, t, n = !1) => {
 	let r = g[e.templateKey];
 	if (r === void 0) throw Error(`Instruction spec not found: ${e.templateKey}`);
-	let i = B(t, e.destinationPath?.jsonPath, { returnArray: !0 }), a = An[e.destinationPath?.action];
+	let i = B(t, e.destinationPath?.jsonPath, { returnArray: !0 }), a = Bn[e.destinationPath?.action];
 	return a?.(i[0], r), n && console.log("template : ", i, r), n && console.log("state : ", t), t;
-}, Mn = {
+}, Hn = {
 	applyTemplate: (e, t) => {
 		let n = g[e.templateKey];
 		return V(t, n);
@@ -7577,11 +7623,11 @@ var En = (e, t, n = !1) => {
 		let n = g[e.templateKey];
 		return pn(t, n);
 	}
-}, Nn = (e, t) => {
-	let n = Mn[e.func];
+}, Un = (e, t) => {
+	let n = Hn[e.func];
 	if (!n) throw Error(`Unsupported instruction func: ${e.func}`);
 	return n(e, t);
-}, Pn = {
+}, Wn = {
 	applyTemplate: (e, t) => B(t, e.sourcePath),
 	fromCollection: (e, t) => B(t, e.sourcePath),
 	rowOnColumn: (e, t) => ({
@@ -7592,47 +7638,47 @@ var En = (e, t, n = !1) => {
 		columns: B(t, e.sourcePath?.columns),
 		rows: B(t, e.sourcePath?.rows)
 	})
-}, Fn = (e, t) => {
-	let n = Pn[e.func];
+}, Gn = (e, t) => {
+	let n = Wn[e.func];
 	if (!n) throw Error(`Unsupported instruction func: ${e.func}`);
 	return n(e, t);
-}, In = (e, t) => e.skipIf && B(t.base, e.skipIf, { returnArray: !0 }).length > 0, Ln = (e, t, n) => {
+}, Kn = (e, t) => e.skipIf && B(t.base, e.skipIf, { returnArray: !0 }).length > 0, qn = (e, t, n) => {
 	let r = B(t, e.destinationPath?.jsonPath, { returnArray: !0 });
 	e.func === "applyTemplate" ? r[0]?.push(n) : r[0]?.push(...n);
-}, Rn = (e, t, n = !1) => In(e, t) ? t : e.func === null ? jn(e, t, n) : (Ln(e, t, Nn(e, Fn(e, t))), n && console.log("state : ", t), t), zn = (e, t, n = !1) => {
-	for (let r of e) Rn(r, t, n);
+}, Jn = (e, t, n = !1) => Kn(e, t) ? t : e.func === null ? Vn(e, t, n) : (qn(e, t, Un(e, Gn(e, t))), n && console.log("state : ", t), t), Yn = (e, t, n = !1) => {
+	for (let r of e) Jn(r, t, n);
 	return t;
-}, Bn = {
+}, Xn = {
 	single: En,
-	multi: (e, t, n = !1) => zn(Dn(e, kn(e)), t, n)
-}, Vn = (e, t, n = !1) => {
+	multi: (e, t, n = !1) => Yn(Ln(e, zn(e)), t, n)
+}, Zn = (e, t, n = !1) => {
 	if (!e || typeof e != "object") throw Error(`Invalid instruction descriptor: expected { type, key }, got ${String(e)}`);
-	let { type: r, key: i } = e, a = Bn[r];
+	let { type: r, key: i } = e, a = Xn[r];
 	if (!a) throw Error(`Unsupported instruction type "${r}" for key "${i}". Expected "single" or "multi".`);
 	return a(i, t, n);
-}, Hn = {
+}, Qn = {
 	name: "json-renderers-run-instructions-steps",
-	version: "1.18.1"
-}, Un = (e) => {
+	version: "1.20.1"
+}, $n = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.jsonRenderers ??= {}, globalThis.ks.jsonRenderers.runInstructions ??= {}, globalThis.ks.jsonRenderers.runInstructions.steps = {
-		meta: Hn,
+		meta: Qn,
 		runInstructions: e
 	});
-}, Wn = ({ instructions: e = [], base: t, data: n, showLog: r = !1 } = {}) => (e.forEach((e) => {
-	Vn(e, {
+}, er = ({ instructions: e = [], base: t, data: n, showLog: r = !1 } = {}) => (e.forEach((e) => {
+	Zn(e, {
 		base: t,
 		data: n
 	}, r);
 }), t);
-Un(Wn);
+$n(er);
 // src/v24/runOptions/index.js
-var Gn = (e) => typeof e == "object" && !!e && !Array.isArray(e), Kn = Array.from(/* @__PURE__ */ new Set([...Object.keys(c), ...Object.keys(On)])), qn = (e) => c[e] === void 0 ? On[e] === void 0 ? null : {
+var tr = (e) => typeof e == "object" && !!e && !Array.isArray(e), nr = Array.from(/* @__PURE__ */ new Set([...Object.keys(c), ...Object.keys(Rn)])), rr = (e) => c[e] === void 0 ? Rn[e] === void 0 ? null : {
 	type: "multi",
 	key: e
 } : {
 	type: "single",
 	key: e
-}, Jn = ({ node: e, prefix: t, sequence: n, seen: r }) => {
+}, ir = ({ node: e, prefix: t, sequence: n, seen: r }) => {
 	let i = (e) => {
 		if (!e) return;
 		let t = `${e.type}:${e.key}`;
@@ -7641,7 +7687,7 @@ var Gn = (e) => typeof e == "object" && !!e && !Array.isArray(e), Kn = Array.fro
 	for (let [a, o] of Object.entries(e)) {
 		if (o === !1 || o == null) continue;
 		let e = `${t}-${a}`;
-		if (i(qn(e)), Gn(o)) Jn({
+		if (i(rr(e)), tr(o)) ir({
 			node: o,
 			prefix: e,
 			sequence: n,
@@ -7649,39 +7695,39 @@ var Gn = (e) => typeof e == "object" && !!e && !Array.isArray(e), Kn = Array.fro
 		});
 		else if (o === !0) {
 			let t = `${e}-`;
-			for (let e of Kn) e.startsWith(t) && i(qn(e));
+			for (let e of nr) e.startsWith(t) && i(rr(e));
 		}
 	}
-}, Yn = ({ options: e = {} } = {}) => {
-	if (!Gn(e)) return [];
+}, ar = ({ options: e = {} } = {}) => {
+	if (!tr(e)) return [];
 	let t = [];
-	return Jn({
+	return ir({
 		node: e,
 		prefix: "options",
 		sequence: t,
 		seen: /* @__PURE__ */ new Set()
 	}), t;
-}, Xn = {
+}, or = {
 	name: "json-renderers-run-instructions",
 	version: "1.24.1"
-}, Zn = (e) => {
+}, sr = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.jsonRenderers ??= {}, globalThis.ks.jsonRenderers.runInstructions ??= {}, globalThis.ks.jsonRenderers.runInstructions.render = {
-		meta: Xn,
+		meta: or,
 		renderFunc: e
 	});
-}, Qn = ({ instructionMainKey: e, instructionSubKey: t, data: n, options: i, showLog: a = !1 } = {}) => {
+}, cr = ({ instructionMainKey: e, instructionSubKey: t, data: n, options: i, showLog: a = !1 } = {}) => {
 	let o = r[e]?.[t];
 	if (!o) throw Error(`Definition not found: ${e}.${t}`);
 	a && console.log("[v24] json-renderers-run-instructions : ", e, t);
 	let c = s[o.baseFromSpec];
 	if (c === void 0) throw Error(`Base spec not found: ${o.baseFromSpec}`);
-	let l = structuredClone(c), u = o["instructions-type"] ?? [], d = i ? Yn({ options: i }) : [], f = [...u, ...d];
-	return a && console.log("[v23] instructions : ", f), Wn({
+	let l = structuredClone(c), u = o["instructions-type"] ?? [], d = i ? ar({ options: i }) : [], f = [...u, ...d];
+	return a && console.log("[v23] instructions : ", f), er({
 		instructions: f,
 		base: l,
 		data: n,
 		showLog: a
 	});
 };
-Zn(Qn);
-export { Qn as default };
+sr(cr);
+export { cr as default };
