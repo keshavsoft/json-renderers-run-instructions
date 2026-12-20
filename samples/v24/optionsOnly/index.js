@@ -1,7 +1,5 @@
 import data from "./items.json" with { type: "json" };
 
-import spec from "https://keshavsoft.github.io/declarative-spec-base/json/v4/spec.json" with { type: "json" };
-
 const targetHtmlId = "selectId";
 
 const start = () => {
