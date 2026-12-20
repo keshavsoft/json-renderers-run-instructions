@@ -15,10 +15,10 @@
     "build": "npx @keshavsoft/build-cli"
   },
   "dependencies": {
-    "declarative-definitions": "^1.11.1",
+    "declarative-definitions": "^1.12.1",
     "declarative-instructions-multi": "^1.4.2",
     "declarative-instructions-single": "^1.6.1",
-    "declarative-spec-base": "^1.4.2",
-    "json-renderers-run-instructions-steps": "^1.20.2"
+    "declarative-spec-base": "^1.5.1",
+    "json-renderers-run-instructions-steps": "^1.20.3"
   }
 }

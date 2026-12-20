@@ -351,13 +351,21 @@ var e = {
 			baseFromSpec: "headerBaseResponsive",
 			"instructions-type": [{
 				type: "single",
-				key: "buildHeaderNavItemTemplateResponsive"
+				key: "buildHeaderNavItemsResponsive"
 			}]
 		}
-	}
+	},
+	htmlPage: { bs5: {
+		baseFromSpec: "htmlBoilerplate",
+		instructions: ["insertMenuById"],
+		"instructions-type": [{
+			type: "single",
+			key: "insertMenuById"
+		}]
+	} }
 }, t = {
 	name: "declarative-definitions",
-	version: "1.11.1"
+	version: "1.12.1"
 }, n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: t,
@@ -2063,10 +2071,132 @@ var i = {
 				}]
 			}]
 		}]
+	},
+	headerBaseResponsive: {
+		tagName: "header",
+		children: [{
+			tagName: "nav",
+			attributes: { class: "navbar navbar-expand-lg navbar-dark bg-dark border-bottom px-3 py-2" },
+			children: [{
+				tagName: "div",
+				attributes: { class: "container" },
+				children: [
+					{
+						tagName: "a",
+						attributes: {
+							href: "/",
+							class: "navbar-brand d-flex align-items-center text-white text-decoration-none",
+							"aria-label": "Bootstrap home"
+						},
+						children: [{
+							tagName: "i",
+							attributes: {
+								class: "bi bi-bootstrap-fill fs-2",
+								"aria-hidden": "true"
+							}
+						}]
+					},
+					{
+						tagName: "button",
+						attributes: {
+							class: "navbar-toggler",
+							type: "button",
+							"data-bs-toggle": "collapse",
+							"data-bs-target": "#headerNavbarNav",
+							"aria-controls": "headerNavbarNav",
+							"aria-expanded": "false",
+							"aria-label": "Toggle navigation"
+						},
+						children: [{
+							tagName: "span",
+							attributes: { class: "navbar-toggler-icon" }
+						}]
+					},
+					{
+						tagName: "div",
+						attributes: {
+							class: "collapse navbar-collapse justify-content-lg-end",
+							id: "headerNavbarNav"
+						},
+						children: [{
+							tagName: "ul",
+							attributes: {
+								class: "navbar-nav ms-lg-auto my-2 my-lg-0 text-small",
+								"data-role": "header-nav-list"
+							},
+							children: []
+						}]
+					}
+				]
+			}]
+		}]
+	},
+	htmlBoilerplate: {
+		tagName: "html",
+		attributes: { lang: "en" },
+		children: [{
+			tagName: "head",
+			children: [
+				{
+					tagName: "meta",
+					attributes: { charset: "utf-8" }
+				},
+				{
+					tagName: "meta",
+					attributes: {
+						name: "viewport",
+						content: "width=device-width, initial-scale=1"
+					}
+				},
+				{
+					tagName: "title",
+					textContent: "KeshavSoft App"
+				},
+				{
+					tagName: "link",
+					attributes: {
+						href: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+						rel: "stylesheet"
+					}
+				},
+				{
+					tagName: "link",
+					attributes: {
+						href: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css",
+						rel: "stylesheet"
+					}
+				}
+			]
+		}, {
+			tagName: "body",
+			classList: ["bg-light", "p-4"],
+			children: [
+				{
+					tagName: "header",
+					attributes: { id: "menu-slot" },
+					children: []
+				},
+				{
+					tagName: "main",
+					attributes: {
+						id: "app",
+						class: "container py-4"
+					}
+				},
+				{
+					tagName: "script",
+					attributes: { src: "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" }
+				},
+				{
+					tagName: "script",
+					attributes: { src: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" }
+				}
+			]
+		}]
 	}
 }, a = {
-	name: "declarative-spec",
-	version: "1.8.1"
+	name: "declarative-spec-base",
+	version: "1.5.1"
 }, o = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.spec ??= {}, globalThis.ks.declarative.spec.base = {
 		meta: a,
@@ -2074,7 +2204,7 @@ var i = {
 	});
 }, s = i;
 o(i);
-// node_modules/declarative-instructions-single/src/v7/index.js
+// node_modules/declarative-instructions-single/src/v8/index.js
 var c = {
 	"options-search": {
 		narration: "Insert the search toolbar frame before the table when a search feature is enabled.",
@@ -2309,6 +2439,19 @@ var c = {
 		sourcePath: "$.data.items",
 		templateKey: "buildHeaderNavItemTemplateResponsive",
 		func: "fromCollection"
+	},
+	insertMenuById: {
+		narration: "Insert the existing headerBase menu into #menu-slot.",
+		destinationPath: {
+			fileName: "base",
+			filePath: ["children"],
+			action: "push",
+			jsonPath: "$.base..*[?@.attributes.id == 'menu-slot'].children"
+		},
+		sourcePath: null,
+		templateKey: "headerBase",
+		func: null,
+		skipIf: "$..*[?@.attributes['data-role'] == 'header-nav-list']"
 	}
 }, l = (e, t, n = {}) => {
 	throw n.type === "multi" ? Error(`Invalid multi instruction "${e}" at step ${n.stepIndex + 1}: ${t}`) : Error(`Invalid single instruction "${e}": ${t}`);
@@ -4550,7 +4693,7 @@ var c = {
 	}
 }, ee = {
 	name: "declarative-spec",
-	version: "1.10.1"
+	version: "1.11.1"
 }, h = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.spec = {
 		meta: ee,
